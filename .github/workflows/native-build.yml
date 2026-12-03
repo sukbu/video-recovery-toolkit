@@ -1,0 +1,36 @@
+name: Native build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: python3 tests/integration.py build/vrt
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Native binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideoRecoveryToolkit-2.0.0-alpha.7-windows-x64
+          path: |
+            build/Release/VideoRecoveryToolkit.exe
+            build/Release/vrt.exe
+            Setup_Media_Tools.cmd
+            Setup_Media_Tools.ps1
+            Export_Named_Recoveries.ps1
+            README.md
+            LICENSE

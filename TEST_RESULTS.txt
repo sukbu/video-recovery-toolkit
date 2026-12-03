@@ -1,0 +1,24 @@
+Video Recovery Toolkit 2.0.0-alpha.7
+
+Passed on Linux with g++ in C++17 mode and FFmpeg 5.1.
+
+- Release CLI build with warnings treated as errors; help, version and GPU option parsing.
+- Quick, Sample, Packet and Deep scans; recursive discovery, Unicode paths and two workers.
+- Actual FFmpeg recovery of a truncated video recovered 2.3 of 4.0 seconds with UNCERTAIN status.
+- Quick + repair defaults to sampled validation. Deep validation is opt-in.
+- Sample and Deep validation preserve the existing candidate classifications.
+- Alpha.4 manual check: real FFmpeg with no usable GPU automatically used the CPU and passed a Deep scan. Alpha.5 carries the same GPU implementation.
+- Selected recovery candidates use the reported original filename and relative directory, with original case and Unicode preserved.
+- Same-name files in different folders, container changes that would collide with a source name or folder, and MP4-to-MKV fallback produced distinct paths. MOV and MKV remuxes kept their extensions.
+- Alpha.4 manual check: cancellation during a later recovery attempt published the previously selected candidate under its source name and preserved the original.
+- Native named export accepted a real alpha.1 report and copied the selected recovery from its numbered folder verbatim under its original stem.
+- Native export tests cover UTF-8 BOM, quoted and multiline CSV fields, collision suffixes, repeated exports, and rejection of candidates outside the run or linked to other files.
+- The result row comparison test covers numeric size and duration sorting, both directions, missing durations and text ties.
+- Timing tests cover the scan-to-repair transition, out-of-order counts, expiring estimates, current-step progress and the final clock display.
+- Real FFmpeg deep decoding produced current-step estimates. Cancellation saved the actual elapsed time, and the CLI matched the text and JSON reports.
+- Run names include local start date, source and mode. Same-second suffixes protected existing runs, and truncated Unicode labels remained valid UTF-8.
+- Simulated GPU tests covered hardware decoder selection, retry from the first sample after a GPU error, an unavailable GPU, CPU-only mode, hardware encoding, and CPU fallback after a failed GPU output.
+- Simulated Untrunc tests covered reference file routing and automatic reference selection.
+- Original SHA-256 hashes matched for both fixture sets.
+
+Pending device checks include Windows compilation, interactive result-table and timing display, the optional Windows PowerShell helpers, real hardware acceleration, and real Untrunc recovery. The simulated GPU cases verify routing and fallback logic without asserting that a hardware codec ran.

@@ -1,0 +1,13 @@
+/build*/
+/_VideoRecovery/
+**/_VideoRecovery/
+*.stdout
+*.stderr
+*.tmp
+*.pyc
+__pycache__/
+.vs/
+
+# Local maintainer publishing helpers from older packages
+/Publish_Native_to_GitHub.cmd
+/Publish_Native_to_GitHub.ps1
